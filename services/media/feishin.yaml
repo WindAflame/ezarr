@@ -1,0 +1,19 @@
+---
+services:
+  feishin:
+    # Modern web/desktop music client for Jellyfin, Navidrome or Subsonic libraries
+    image: ghcr.io/jeffvli/feishin:latest
+    container_name: feishin
+    profiles: [feishin]
+    environment:
+      - SERVER_NAME=jellyfin
+      - SERVER_LOCK=true
+      - SERVER_TYPE=jellyfin
+      - SERVER_URL=jellyfin:8096
+    ports:
+      - "9180:9180"
+    depends_on:
+      jellyfin:
+        condition: service_started
+        required: false
+    restart: unless-stopped

@@ -1,0 +1,24 @@
+---
+services:
+  plex:
+    # Media server: streams your library to apps and devices, with optional hardware transcoding
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    profiles: [plex]
+    network_mode: host
+    environment:
+      - PUID=${PLEX_UID:-13010}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - VERSION=docker
+      - PLEX_CLAIM=${PLEX_CLAIM}
+    volumes:
+      - ${ROOT_DIR}/config/plex-config:/config
+      - ${ROOT_DIR}/data/media:/media
+      - ${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:rslave
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      decypharr:
+        condition: service_started
+        required: false
+    restart: unless-stopped

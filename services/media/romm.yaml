@@ -1,0 +1,24 @@
+---
+services:
+  romm:
+    # ROM library manager: scan, browse and play your retro game collection with metadata and cover art
+    image: rommapp/romm:latest
+    container_name: romm
+    profiles: [romm, games]
+    environment:
+      - TZ=${TIMEZONE}
+      - IGDB_CLIENT_ID=${IGDB_CLIENT_ID}
+      - IGDB_CLIENT_SECRET=${IGDB_CLIENT_SECRET}
+      - ROMM_AUTH_SECRET_KEY=${ROMM_AUTH_SECRET_KEY}
+    volumes:
+      - ${ROOT_DIR}/config/romm-config:/romm/config
+      - ${ROOT_DIR}/config/romm-config/database:/romm/database
+      - ${ROOT_DIR}/config/romm-config/resources:/romm/resources
+      - ${ROOT_DIR}/config/romm-config/logs:/romm/logs
+      - ${ROOT_DIR}/data/media/games:/romm/library
+    ports:
+      - "8083:8080"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

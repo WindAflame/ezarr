@@ -1,0 +1,25 @@
+---
+services:
+  jellyfin:
+    # Free, open-source media server (Plex alternative)
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    profiles: [jellyfin]
+    environment:
+      - PUID=${UID}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/jellyfin-config:/config
+      - ${ROOT_DIR}/data/media:/data
+      - ${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:rslave
+    ports:
+      - "8096:8096"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      decypharr:
+        condition: service_started
+        required: false
+    restart: unless-stopped

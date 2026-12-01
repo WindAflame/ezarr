@@ -1,0 +1,21 @@
+---
+services:
+  sabnzbd:
+    # Usenet (NZB) download client
+    image: lscr.io/linuxserver/sabnzbd:latest
+    container_name: sabnzbd
+    profiles: [sabnzbd, downloads]
+    environment:
+      - PUID=${SABNZBD_UID:-13011}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/sabnzbd-config:/config
+      - ${ROOT_DIR}/data/usenet:/data/usenet
+    ports:
+      - "8081:8080"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

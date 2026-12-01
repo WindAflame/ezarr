@@ -1,0 +1,20 @@
+---
+services:
+  tautulli:
+    # Monitoring and statistics dashboard for Plex viewing activity
+    image: lscr.io/linuxserver/tautulli:latest
+    container_name: tautulli
+    profiles: [tautulli]
+    environment:
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/tautulli-config:/config
+    ports:
+      - "8181:8181"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      plex:
+        condition: service_started
+        required: false
+    restart: unless-stopped

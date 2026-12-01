@@ -1,0 +1,17 @@
+---
+services:
+  wizarr:
+    # Invite and onboarding manager for Plex/Jellyfin/Emby users
+    image: ghcr.io/wizarrrr/wizarr:latest
+    container_name: wizarr
+    profiles: [wizarr, requests]
+    environment:
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/wizarr-config:/data
+    ports:
+      - "5690:5690"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

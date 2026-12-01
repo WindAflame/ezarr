@@ -1,0 +1,29 @@
+---
+services:
+  decypharr:
+    # Debrid gateway: qBittorrent/SABnzbd-compatible API for the *arr apps, mounts your
+    # Real-Debrid/AllDebrid/TorBox library through its embedded rclone. Configure it on http://<host>:8282
+    image: cy01/blackhole:latest
+    container_name: decypharr
+    profiles: [decypharr]
+    environment:
+      - PUID=${UID}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/decypharr-config:/app
+      - ${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:rshared
+      - ${ROOT_DIR}/data:/data
+    ports:
+      - "8282:8282"
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    devices:
+      - /dev/fuse:/dev/fuse:rwm
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

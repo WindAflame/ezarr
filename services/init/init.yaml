@@ -1,0 +1,26 @@
+---
+services:
+  init:
+    # One-shot job creating the folder structure and default configs (replaces setup.sh)
+    image: busybox:latest
+    container_name: ezarr-init
+    environment:
+      - UID=${UID:?UID must be set in .env}
+      - MEDIACENTER_GID=${MEDIACENTER_GID:-13000}
+      - SONARR_UID=${SONARR_UID:-13001}
+      - RADARR_UID=${RADARR_UID:-13002}
+      - LIDARR_UID=${LIDARR_UID:-13003}
+      - PROWLARR_UID=${PROWLARR_UID:-13006}
+      - QBITTORRENT_UID=${QBITTORRENT_UID:-13007}
+      - JACKETT_UID=${JACKETT_UID:-13008}
+      - PLEX_UID=${PLEX_UID:-13010}
+      - SABNZBD_UID=${SABNZBD_UID:-13011}
+      - BAZARR_UID=${BAZARR_UID:-13013}
+      - AUDIOBOOKSHELF_UID=${AUDIOBOOKSHELF_UID:-13014}
+    volumes:
+      - ${ROOT_DIR:?ROOT_DIR must be set in .env to an absolute path}:/root_dir
+      - ${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:/debrid
+      - ./init.sh:/init.sh:ro
+      - ../../templates:/templates:ro
+    command: ["sh", "/init.sh"]
+    restart: "no"

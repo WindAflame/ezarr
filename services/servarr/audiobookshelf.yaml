@@ -1,0 +1,21 @@
+---
+services:
+  audiobookshelf:
+    # Self-hosted audiobook and podcast server
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audiobookshelf
+    profiles: [audiobookshelf, servarr]
+    environment:
+      - user=${AUDIOBOOKSHELF_UID:-13014}:${MEDIACENTER_GID:-13000}
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/audiobookshelf:/config
+      - ${ROOT_DIR}/data/media/audiobooks:/audiobooks
+      - ${ROOT_DIR}/data/media/podcasts:/podcasts
+      - ${ROOT_DIR}/data/media/audiobookshelf-metadata:/metadata
+    ports:
+      - "13378:80"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

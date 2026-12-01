@@ -1,0 +1,20 @@
+---
+services:
+  bazarr:
+    # Subtitle manager companion for Sonarr/Radarr
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    profiles: [bazarr, servarr]
+    environment:
+      - PUID=${BAZARR_UID:-13013}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/bazarr-config:/config
+      - ${ROOT_DIR}/data/media:/media
+    ports:
+      - "6767:6767"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

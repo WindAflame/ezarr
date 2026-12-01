@@ -1,0 +1,20 @@
+---
+services:
+  prowlarr:
+    # Indexer manager: centralizes and syncs torrent/usenet indexers across the *arr apps
+    image: lscr.io/linuxserver/prowlarr:develop
+    container_name: prowlarr
+    profiles: [prowlarr, indexers]
+    environment:
+      - PUID=${PROWLARR_UID:-13006}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/prowlarr-config:/config
+    ports:
+      - "9696:9696"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

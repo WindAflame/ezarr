@@ -1,0 +1,20 @@
+---
+services:
+  seerr:
+    # Request and media discovery manager for Plex/Jellyfin
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: seerr
+    profiles: [seerr, requests]
+    environment:
+      # Seerr does not recommend using non-default UID/GID.
+      # https://docs.seerr.dev/migration-guide/?kubernetes-values=old#config-folder-permissions
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/seerr-config:/app/config
+    ports:
+      - "5055:5055"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

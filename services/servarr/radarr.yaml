@@ -1,0 +1,21 @@
+---
+services:
+  radarr:
+    # Movie manager: tracks, searches and organizes movie downloads
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    profiles: [radarr, servarr]
+    environment:
+      - PUID=${RADARR_UID:-13002}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/radarr-config:/config
+      - ${ROOT_DIR}/data:/data
+    ports:
+      - "7878:7878"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

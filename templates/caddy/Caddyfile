@@ -1,0 +1,6 @@
+# Copied to ${ROOT_DIR}/config/caddy-config/Caddyfile by init on first run, then adapt it there.
+# https://caddyserver.com/docs/caddyfile
+
+# sonarr.example.com {
+#     reverse_proxy sonarr:8989
+# }

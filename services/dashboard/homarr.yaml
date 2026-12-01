@@ -1,0 +1,18 @@
+---
+services:
+  homarr:
+    # Customizable dashboard with Docker integration for all your services
+    image: ghcr.io/homarr-labs/homarr:latest
+    container_name: homarr
+    profiles: [homarr]
+    environment:
+      - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${ROOT_DIR}/config/homarr-config:/appdata
+    ports:
+      - "7575:7575"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

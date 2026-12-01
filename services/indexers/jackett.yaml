@@ -1,0 +1,20 @@
+---
+services:
+  jackett:
+    # Indexer proxy: translates torrent/usenet tracker searches into a unified API (Prowlarr alternative)
+    image: lscr.io/linuxserver/jackett:latest
+    container_name: jackett
+    profiles: [jackett]
+    environment:
+      - PUID=${JACKETT_UID:-13008}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/jackett-config:/config
+    ports:
+      - "9117:9117"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

@@ -1,0 +1,21 @@
+---
+services:
+  sonarr:
+    # TV series manager: tracks, searches and organizes TV show downloads
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    profiles: [sonarr, servarr]
+    environment:
+      - PUID=${SONARR_UID:-13001}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/sonarr-config:/config
+      - ${ROOT_DIR}/data:/data
+    ports:
+      - "8989:8989"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

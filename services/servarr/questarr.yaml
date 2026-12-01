@@ -1,0 +1,18 @@
+---
+services:
+  questarr:
+    # Video game manager for the *arr ecosystem
+    image: ghcr.io/doezer/questarr:latest
+    container_name: questarr
+    profiles: [questarr, servarr]
+    environment:
+      - SQLITE_DB_PATH=/app/data/sqlite.db
+    volumes:
+      - ${ROOT_DIR}/config/questarr-config:/app/data
+      - ${ROOT_DIR}/data:/data
+    ports:
+      - "5000:5000"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

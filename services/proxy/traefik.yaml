@@ -1,0 +1,29 @@
+---
+services:
+  traefik:
+    # Dynamic reverse proxy with automatic Let's Encrypt and Docker-native service discovery
+    image: traefik:latest
+    container_name: traefik
+    profiles: [traefik]
+    environment:
+      - TZ=${TIMEZONE}
+    command:
+      - "--api.dashboard=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/etc/traefik/acme.json"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${ROOT_DIR}/config/traefik-config:/etc/traefik
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8880:8080"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

@@ -1,0 +1,35 @@
+---
+name: ezarr
+
+# Every service is declared here but only starts if its profile is listed in COMPOSE_PROFILES (.env).
+include:
+  - services/init/init.yaml
+  - services/servarr/sonarr.yaml
+  - services/servarr/radarr.yaml
+  - services/servarr/lidarr.yaml
+  - services/servarr/kapowarr.yaml
+  - services/servarr/audiobookshelf.yaml
+  - services/servarr/bazarr.yaml
+  - services/servarr/questarr.yaml
+  - services/indexers/prowlarr.yaml
+  - services/indexers/jackett.yaml
+  - services/indexers/flaresolverr.yaml
+  - services/media/plex.yaml
+  - services/media/jellyfin.yaml
+  - services/media/feishin.yaml
+  - services/media/romm.yaml
+  - services/media/gameyfin.yaml
+  - services/media/drop.yaml
+  - services/requests/seerr.yaml
+  - services/requests/tautulli.yaml
+  - services/requests/wizarr.yaml
+  - services/downloads/qbittorrent.yaml
+  - services/downloads/sabnzbd.yaml
+  - services/downloads/decypharr.yaml
+  - services/dashboard/homarr.yaml
+  - services/dashboard/homer.yaml
+  - services/proxy/traefik.yaml
+  - services/proxy/caddy.yaml
+  - services/proxy/nginx-proxy-manager.yaml
+  - services/sso/authelia.yaml
+  - services/sso/authentik.yaml

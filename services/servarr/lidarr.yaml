@@ -1,0 +1,21 @@
+---
+services:
+  lidarr:
+    # Music manager: tracks, searches and organizes music album downloads
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    profiles: [lidarr, servarr]
+    environment:
+      - PUID=${LIDARR_UID:-13003}
+      - PGID=${MEDIACENTER_GID:-13000}
+      - UMASK=002
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/lidarr-config:/config
+      - ${ROOT_DIR}/data:/data
+    ports:
+      - "8686:8686"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped

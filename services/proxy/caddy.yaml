@@ -1,0 +1,21 @@
+---
+services:
+  caddy:
+    # File-driven reverse proxy with automatic HTTPS — configure via Caddyfile (Traefik alternative)
+    image: caddy:latest
+    container_name: caddy
+    profiles: [caddy]
+    environment:
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/caddy-config/Caddyfile:/etc/caddy/Caddyfile
+      - ${ROOT_DIR}/config/caddy-config/data:/data
+      - ${ROOT_DIR}/config/caddy-config/config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
