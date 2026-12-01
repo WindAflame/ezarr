@@ -1,6 +1,6 @@
 # Real-Debrid add-on (WindAflame fork)
 
-This folder adds [Zurg](https://github.com/debridmediamanager/zurg-testing), rclone and
+This folder adds [Zurg](https://github.com/debridmediamanager/zurg-public), rclone and
 [RDTClient](https://github.com/rogerfar/rdt-client) to ezarr **without modifying any upstream file**.
 Everything fork-specific lives in `debrid/`, so `git merge upstream/main` never conflicts.
 

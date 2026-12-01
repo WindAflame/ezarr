@@ -1,7 +1,7 @@
 ---
 services:
   zurg:
-    image: ghcr.io/debridmediamanager/zurg-testing:latest
+    image: ghcr.io/debridmediamanager/zurg-public:latest
     container_name: zurg
     environment:
       - PUID=${ZURG_UID:-13101}

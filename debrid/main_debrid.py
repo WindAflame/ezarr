@@ -50,7 +50,7 @@ def read_base_compose():
 def compose_zurg(c):
     return (
         '  zurg:\n'
-        '    image: ghcr.io/debridmediamanager/zurg-testing:latest\n'
+        '    image: ghcr.io/debridmediamanager/zurg-public:latest\n'
         '    container_name: zurg\n'
         '    environment:\n'
         f'      - PUID={UIDS["zurg"]}\n'
