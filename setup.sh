@@ -17,14 +17,11 @@ sudo useradd mylar -u $MYLAR_UID
 sudo useradd prowlarr -u $PROWLARR_UID
 sudo useradd qbittorrent -u $QBITTORRENT_UID
 sudo useradd jackett -u $JACKETT_UID
-sudo useradd overseerr -u $OVERSEERR_UID
 sudo useradd plex -u $PLEX_UID
 sudo useradd sabnzbd -u $SABNZBD_UID
-sudo useradd jellyseerr -u $JELLYSEERR_UID
 sudo useradd bazarr -u $BAZARR_UID
 sudo useradd audiobookshelf -u $AUDIOBOOKSHELF_UID
-sudo useradd zurg -u $ZURG_UID
-sudo useradd rclone -u $RCLONE_UID
+sudo useradd sportarr -u $SPORTARR_UID
 sudo groupadd mediacenter -g $MEDIACENTER_GID
 
 # Adds current user to the mediacenter group. This is recommended so that you can still have access to files inside the ezarr folder structure for manual control.
@@ -41,21 +38,16 @@ sudo usermod -a -G mediacenter mylar
 sudo usermod -a -G mediacenter prowlarr
 sudo usermod -a -G mediacenter qbittorrent
 sudo usermod -a -G mediacenter jackett
-sudo usermod -a -G mediacenter overseerr
 sudo usermod -a -G mediacenter plex
 sudo usermod -a -G mediacenter sabnzbd
-sudo usermod -a -G mediacenter jellyseerr
 sudo usermod -a -G mediacenter bazarr
 sudo usermod -a -G mediacenter audiobookshelf
-sudo usermod -a -G mediacenter zurg
-sudo usermod -a -G mediacenter rclone
-sudo usermod -a -G mediacenter rdtclient
+sudo usermod -a -G mediacenter sportarr
 
 # Make directories
 # ${ROOT_DIR:-.}/ means take the value from ROOT_DIR value, if failed or empty place it in the current folder
-sudo mkdir -pv ${ROOT_DIR:-.}/config/{sonarr,radarr,lidarr,mylar,prowlarr,qbittorrent,jackett,audiobookshelf,overseerr,plex,jellyfin,tautulli,sabnzbd,jellyseerr,bazarr,zurg,rclone,rdtclient}-config
-sudo mkdir -pv ${ROOT_DIR:-.}/data/{torrents,usenet,media}/{tv,movies,music,books,comics,audiobooks,podcasts,audiobookshelf-metadata}
-sudo mkdir -p ${ROOT_DIR:-.}/data/zurg
+sudo mkdir -pv ${ROOT_DIR:-.}/config/{sonarr,radarr,lidarr,mylar,prowlarr,qbittorrent,jackett,audiobookshelf,seerr,plex,jellyfin,tautulli,sabnzbd,bazarr,sportarr}-config
+sudo mkdir -pv ${ROOT_DIR:-.}/data/{torrents,usenet,media}/{tv,movies,music,books,comics,audiobooks,podcasts,audiobookshelf-metadata,sports}
 
 # Set permissions
 sudo chmod -R 775 ${ROOT_DIR:-.}/data/
@@ -69,23 +61,16 @@ sudo chown -R mylar:mediacenter ${ROOT_DIR:-.}/config/mylar-config
 sudo chown -R prowlarr:mediacenter ${ROOT_DIR:-.}/config/prowlarr-config
 sudo chown -R qbittorrent:mediacenter ${ROOT_DIR:-.}/config/qbittorrent-config
 sudo chown -R jackett:mediacenter ${ROOT_DIR:-.}/config/jackett-config
-sudo chown -R overseerr:mediacenter ${ROOT_DIR:-.}/config/overseerr-config
+
+# The Seerr container uses 1000:1000
+# See https://docs.seerr.dev/migration-guide/?kubernetes-values=old#config-folder-permissions
+sudo chown -R $UID:$GID ${ROOT_DIR:-.}/config/seerr-config
 sudo chown -R plex:mediacenter ${ROOT_DIR:-.}/config/plex-config
 sudo chown -R $UID:mediacenter ${ROOT_DIR:-.}/config/jellyfin-config
 sudo chown -R $UID:mediacenter ${ROOT_DIR:-.}/config/tautulli-config
 sudo chown -R sabnzbd:mediacenter ${ROOT_DIR:-.}/config/sabnzbd-config
-sudo chown -R jellyseerr:mediacenter ${ROOT_DIR:-.}/config/jellyseerr-config
 sudo chown -R bazarr:mediacenter ${ROOT_DIR:-.}/config/bazarr-config
 sudo chown -R audiobookshelf:mediacenter ${ROOT_DIR:-.}/config/audiobookshelf-config
-sudo chown -R zurg:mediacenter ${ROOT_DIR:-.}/config/zurg-config
-sudo chown -R rclone:mediacenter ${ROOT_DIR:-.}/config/rclone-config
-sudo chown -R rdtclient:mediacenter ${ROOT_DIR:-.}/config/rdtclient-config
-
-# Get zurg resources
-sudo chown -R zurg:mediacenter ${ROOT_DIR:-.}/config/zurg-config
-cp resources/zurg.sample/config.yaml ${ROOT_DIR:-.}/config/zurg-config/config.yml
-cp -r resources/zurg.sample/scripts ${ROOT_DIR:-.}/config/zurg-config/scripts
-sudo chown -R rclone:mediacenter ${ROOT_DIR:-.}/config/rclone-config
-cp resources/zurg.sample/rclone.conf ${ROOT_DIR:-.}/config/rclone-config/rclone.conf
+sudo chown -R sportarr:mediacenter ${ROOT_DIR:-.}/config/sportarr-config
 
 echo "Done! It is recommended to reboot now."

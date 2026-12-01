@@ -36,8 +36,8 @@ auto_delete_rar_torrents: true
 # enable_download_mount: false
 
 # Library update trigger - calls plex_update.sh when changes are detected
-# The script is located in the config directory mounted at /app/config
-on_library_update: sh /app/config/plex_update.sh "$@"
+# The script is mounted next to config.yml in /app
+on_library_update: sh plex_update.sh "$@"
 
 # For Windows, comment the line above and uncomment below:
 # on_library_update: '& powershell -ExecutionPolicy Bypass -File .\plex_update.ps1 --% "$args"'
