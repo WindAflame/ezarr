@@ -5,6 +5,8 @@ Ezarr is a project built to make it EZ to deploy a Servarr mediacenter on an Ubu
 badge above means that the shell script and docker-compose file in this repository at least *don't
 crash*. It doesn't necessarily mean it will run well on your system ;) 
 It's set up to follow the [TRaSH guidelines](https://trash-guides.info/Hardlinks/How-to-setup-for/Docker/) so it should at least perform optimally. It features:
+- [Sportarr](https://github.com/Sportarr/Sportarr) is an application to manage sports events, in the
+  style of the Starr family. It monitors leagues and grabs, sorts, and renames broadcasts.
 - [Sonarr](https://sonarr.tv/) is an application to manage TV shows. It is capable of keeping track
   of what you'd like to watch, at what quality, in which language and more, and can find a place to
   download this if connected to Prowlarr and qBittorrent. It can also reorganize the media you
@@ -40,7 +42,6 @@ It's set up to follow the [TRaSH guidelines](https://trash-guides.info/Hardlinks
 - [Overseerr](https://overseerr.dev/) is a show and movie request management and media discovery
    tool.
 - [Jellyseerr](https://github.com/Fallenbagel/jellyseerr) is like Overseerr, but for Jellyfin.
-- [Zurg](https://github.com/debridmediamanager/zurg-testing) can download torrents with a self-hosted debrid webdav server.
 
 ## Requirements
 Currently, this script only works on Linux. There is a chance that the sample docker compose file will work on Windows,
@@ -58,7 +59,7 @@ To make things easier, a CLI has been developed. First, clone the repository in 
 choosing. You can run it by entering `python3 main.py` and the CLI will guide you through the
 process. This is the recommended method if you're setting this up for the first time on a new system. 
 Please take a look at [important notes](#important-notes) before you continue. 
-**NOTE: This script will create users for each container with IDs ranging from 13001 to 13014. 
+**NOTE: This script will create users for each container with IDs ranging from 13001 to 13015. 
 If you want to choose your own IDs (or some of them are occupied) you have to go through the manual install.**
 
 ### Manually
@@ -76,9 +77,7 @@ If you're coming from an older version or reinstalling with different IDs, run `
    out by placing `#` in front of the lines. This ensures they are ignored by Docker compose. 
    Double check that your .env file is set up properly. Also make sure to add a newly generated encryption key to the
    Homarr section, if you want to use it.
-7. If you want to use zurg, you need to copy `resources/zurg.sample` to `resources/zurg` by running `$ cp -r resources/zurg.sample resources/zurg`.
-   Also, configure it with its documentation.
-8. Run `docker compose up -d` to start the containers. If it complains about permissions run the following commands to add your current user to the docker group and apply changes:
+7. Run `docker compose up -d` to start the containers. If it complains about permissions run the following commands to add your current user to the docker group and apply changes:
     ```
     sudo groupadd docker
     sudo usermod -aG docker $USER
