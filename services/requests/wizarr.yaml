@@ -4,7 +4,7 @@ services:
     # Invite and onboarding manager for Plex/Jellyfin/Emby users
     image: ghcr.io/wizarrrr/wizarr:latest
     container_name: wizarr
-    profiles: [wizarr, requests]
+    profiles: [wizarr]
     environment:
       - TZ=${TIMEZONE}
     volumes:

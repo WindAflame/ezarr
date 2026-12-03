@@ -4,7 +4,7 @@ services:
     # ROM library manager: scan, browse and play your retro game collection with metadata and cover art
     image: rommapp/romm:latest
     container_name: romm
-    profiles: [romm, games]
+    profiles: [romm]
     environment:
       - TZ=${TIMEZONE}
       - IGDB_CLIENT_ID=${IGDB_CLIENT_ID}

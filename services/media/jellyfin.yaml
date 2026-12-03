@@ -4,7 +4,7 @@ services:
     # Free, open-source media server (Plex alternative)
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
-    profiles: [jellyfin]
+    profiles: [jellyfin, media]
     environment:
       - PUID=${UID}
       - PGID=${MEDIACENTER_GID:-13000}
@@ -20,6 +20,9 @@ services:
       init:
         condition: service_completed_successfully
       decypharr:
+        condition: service_started
+        required: false
+      rclone:
         condition: service_started
         required: false
     restart: unless-stopped

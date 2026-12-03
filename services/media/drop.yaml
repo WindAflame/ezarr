@@ -4,7 +4,7 @@ services:
     # Self-hosted game library and store — an open-source alternative to Steam/Epic
     image: ghcr.io/drop-oss/drop:latest
     container_name: drop
-    profiles: [drop, games]
+    profiles: [drop]
     environment:
       - DATABASE_URL=postgres://${DROP_DB_USER:-drop}:${DROP_DB_PASSWORD:-drop}@drop-db:5432/${DROP_DB_NAME:-drop}
       - EXTERNAL_URL=${DROP_EXTERNAL_URL:-http://localhost:3000}
@@ -24,7 +24,7 @@ services:
     # PostgreSQL database backing Drop — internal only, not exposed on the host
     image: postgres:14-alpine
     container_name: drop-db
-    profiles: [drop, games]
+    profiles: [drop]
     environment:
       - POSTGRES_USER=${DROP_DB_USER:-drop}
       - POSTGRES_PASSWORD=${DROP_DB_PASSWORD:-drop}

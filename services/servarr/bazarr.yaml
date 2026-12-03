@@ -4,7 +4,7 @@ services:
     # Subtitle manager companion for Sonarr/Radarr
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
-    profiles: [bazarr, servarr]
+    profiles: [bazarr]
     environment:
       - PUID=${BAZARR_UID:-13013}
       - PGID=${MEDIACENTER_GID:-13000}

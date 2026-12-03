@@ -43,7 +43,7 @@ ensure_dir "$ROOT/config/jackett-config" "$JACKETT_UID"
 ensure_dir "$ROOT/config/qbittorrent-config" "$QBITTORRENT_UID"
 ensure_dir "$ROOT/config/sabnzbd-config" "$SABNZBD_UID"
 ensure_dir "$ROOT/config/plex-config" "$PLEX_UID"
-for service in kapowarr questarr jellyfin romm gameyfin drop seerr tautulli wizarr decypharr \
+for service in kapowarr questarr jellyfin romm gameyfin drop seerr tautulli wizarr decypharr zurg rclone \
                homarr homer traefik caddy nginx-proxy-manager authelia authentik; do
     ensure_dir "$ROOT/config/$service-config" "$UID"
 done
@@ -59,6 +59,10 @@ fi
 
 copy_template /templates/authelia/configuration.yml "$ROOT/config/authelia-config/configuration.yml" "$UID"
 copy_template /templates/authelia/users_database.yml "$ROOT/config/authelia-config/users_database.yml" "$UID"
+
+ensure_dir "$ROOT/config/zurg-config/data" "$UID"
+copy_template /templates/zurg/config.yml "$ROOT/config/zurg-config/config.yml" "$UID"
+copy_template /templates/rclone/rclone.conf "$ROOT/config/rclone-config/rclone.conf" "$UID"
 
 if [ "$(stat -c %u /debrid)" = "0" ] && [ -z "$(ls -A /debrid)" ]; then
     chown "$UID:$MEDIACENTER_GID" /debrid

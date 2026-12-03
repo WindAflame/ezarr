@@ -1,0 +1,46 @@
+---
+services:
+  zurg:
+    # Real-Debrid WebDAV server: exposes your Real-Debrid library, mounted on the host by rclone below.
+    # Put your Real-Debrid API token in ${ROOT_DIR}/config/zurg-config/config.yml before starting.
+    image: ghcr.io/debridmediamanager/zurg-testing:latest
+    container_name: zurg
+    profiles: [zurg]
+    environment:
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/zurg-config/config.yml:/app/config.yml
+      - ${ROOT_DIR}/config/zurg-config/data:/app/data
+    ports:
+      - "9999:9999"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  rclone:
+    # Mounts the zurg WebDAV share on the host, at the same path Plex and Jellyfin read from.
+    # Always starts with zurg: both share the zurg profile.
+    image: rclone/rclone:latest
+    container_name: rclone
+    profiles: [zurg]
+    environment:
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${ROOT_DIR}/config/rclone-config/rclone.conf:/config/rclone/rclone.conf
+      - ${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:${DECYPHARR_MOUNT_PATH:-/mnt/debrid}:rshared
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    devices:
+      - /dev/fuse:/dev/fuse:rwm
+    command: >
+      mount zurg: ${DECYPHARR_MOUNT_PATH:-/mnt/debrid}
+      --allow-other --allow-non-empty
+      --uid ${UID} --gid ${MEDIACENTER_GID:-13000} --umask 002
+      --dir-cache-time 10s --vfs-cache-mode full
+    depends_on:
+      zurg:
+        condition: service_started
+    restart: unless-stopped

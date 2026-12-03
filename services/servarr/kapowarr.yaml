@@ -4,7 +4,7 @@ services:
     # Comic book library manager: searches, downloads and organizes digital comics (Mylar3 alternative)
     image: mrcas/kapowarr:latest
     container_name: kapowarr
-    profiles: [kapowarr, servarr]
+    profiles: [kapowarr]
     environment:
       - PUID=0
       - PGID=0

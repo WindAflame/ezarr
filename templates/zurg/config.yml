@@ -1,0 +1,7 @@
+# Zurg configuration — see https://github.com/debridmediamanager/zurg-testing
+zurg: v1
+# Your Real-Debrid API token: https://real-debrid.com/apitoken
+token: YOUR_REAL_DEBRID_API_TOKEN
+port: 9999
+check_for_changes_every_secs: 10
+enable_repair: false

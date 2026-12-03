@@ -10,7 +10,7 @@ Each service lives in its own file under `services/` and is enabled through a Co
 listed in `COMPOSE_PROFILES` in your `.env` (see [Using](#using)). You pick services one by one
 (for example Prowlarr *or* Jackett, Plex *or* Jellyfin) or by category. It features:
 
-### Media management (profile `servarr`)
+### Media management (profile `servarr`: Sonarr + Radarr + Lidarr; others by name)
 - [Sonarr](https://sonarr.tv/) is an application to manage TV shows. It is capable of keeping track
   of what you'd like to watch, at what quality, in which language and more, and can find a place to
   download this if connected to Prowlarr and qBittorrent. It can also reorganize the media you
@@ -35,7 +35,7 @@ listed in `COMPOSE_PROFILES` in your `.env` (see [Using](#using)). You pick serv
 - [Jackett](https://github.com/Jackett/Jackett) is an alternative to Prowlarr.
 - [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) is a proxy server to bypass Cloudflare and DDoS-GUARD protection.
 
-### Media servers (Plex, Jellyfin, Feishin by name; profile `games`: Romm, Gameyfin, Drop)
+### Media servers (profile `media`: Jellyfin; profile `games`: Gameyfin; Plex, Feishin, Romm, Drop by name)
 - [PleX](https://www.plex.tv/) is a mediaserver. Using this, you get access to a Netflix-like
   interface across many devices like your laptop or computer, your phone, your TV and more. For
   some features, you need a [PleX pass](https://www.plex.tv/nl/plex-pass/).
@@ -53,7 +53,7 @@ listed in `COMPOSE_PROFILES` in your `.env` (see [Using](#using)). You pick serv
   bundled PostgreSQL database (the `drop-db` service), which is internal-only and not exposed on the
   host. Set `DROP_EXTERNAL_URL` in your `.env` to the URL where Drop will be reachable.
 
-### Requests & user management (profile `requests`: Seerr + Wizarr; Tautulli by name)
+### Requests & user management (profile `requests`: Seerr; Wizarr and Tautulli by name)
 - [Seerr](https://seerr.dev) is a request and media discovery portal for Plex and Jellyfin. Users can
   browse, search and request movies and shows, which are then handed off to Sonarr/Radarr to download
   automatically.
@@ -62,13 +62,13 @@ listed in `COMPOSE_PROFILES` in your `.env` (see [Using](#using)). You pick serv
 - [Wizarr](https://github.com/wizarrrr/wizarr) manages user invitations and onboarding for
   Plex/Jellyfin/Emby, so you can hand out self-service invites instead of creating accounts by hand.
 
-### Download clients (profile `downloads`)
+### Download clients (profile `downloads`: qBittorrent + SABnzbd)
 - [qBittorrent](https://www.qbittorrent.org/) can download torrents and provides a bunch more
   features for management.
 - [SABnzbd](https://sabnzbd.org/) can download nzb's (Usenet) and provides a bunch more features for
   management.
 
-### Debrid (profile `decypharr`)
+### Debrid (profile `decypharr` or `zurg`)
 - [Decypharr](https://github.com/sirrobot01/decypharr) is a debrid gateway that presents a
   qBittorrent- and SABnzbd-compatible API to Sonarr/Radarr while mounting your
   Real-Debrid/AllDebrid/TorBox library as a local filesystem through its embedded rclone/WebDAV. It
@@ -77,6 +77,11 @@ listed in `COMPOSE_PROFILES` in your `.env` (see [Using](#using)). You pick serv
   `SYS_ADMIN`, `/dev/fuse` and an `rshared` bind mount — set `DECYPHARR_MOUNT_PATH` in your `.env` to
   the host path where the debrid library should appear (default `/mnt/debrid`), and share that same
   path is shared with Plex and Jellyfin automatically.
+- [Zurg](https://github.com/debridmediamanager/zurg-testing) is the Real-Debrid-only alternative: it
+  serves your Real-Debrid library over WebDAV, and an [rclone](https://rclone.org/) container (started
+  automatically with the `zurg` profile) mounts it on `DECYPHARR_MOUNT_PATH`. Put your Real-Debrid API
+  token in `${ROOT_DIR}/config/zurg-config/config.yml` after the first run, then restart zurg. Use
+  either Decypharr or Zurg, not both: they mount on the same path.
 
 ### Dashboard (profiles `homarr` or `homer`)
 - [Homarr](https://homarr.dev/) is _a sleek, modern dashboard that puts all of your apps and services at your fingertips._
@@ -108,11 +113,11 @@ compose.yaml        entry point, includes every file in services/
 .env                your settings and the services to run (copied from .env.sample)
 services/<category>/<service>.yaml
 services/init/      one-shot job creating folders and default configs
-templates/          default configs copied by init on first run (Authelia, Caddyfile)
+templates/          default configs copied by init on first run (Authelia, Caddyfile, Zurg, rclone)
 ```
 Every service is declared in `compose.yaml`, but only the ones whose profile is listed in
 `COMPOSE_PROFILES` start. A profile is a service name (`sonarr`, `plex`, `traefik`…) or a category
-(`servarr`, `indexers`, `downloads`, `games`, `requests`). The full list is documented in `.env.sample`.
+(`servarr`, `indexers`, `downloads`, `media`, `requests`, `games`). The full list is documented in `.env.sample`.
 
 Before any service starts, the `init` service creates the folder structure under `ROOT_DIR` with the
 right owners and permissions, and copies the default config files. It only creates what's missing, so

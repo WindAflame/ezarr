@@ -21,4 +21,7 @@ services:
       decypharr:
         condition: service_started
         required: false
+      rclone:
+        condition: service_started
+        required: false
     restart: unless-stopped

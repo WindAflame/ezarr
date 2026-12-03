@@ -26,6 +26,7 @@ include:
   - services/downloads/qbittorrent.yaml
   - services/downloads/sabnzbd.yaml
   - services/downloads/decypharr.yaml
+  - services/downloads/zurg.yaml
   - services/dashboard/homarr.yaml
   - services/dashboard/homer.yaml
   - services/proxy/traefik.yaml
